@@ -55,7 +55,11 @@ class BillingHelper private constructor(
 
         billingClient = BillingClient.newBuilder(application)
             .setListener(this)
-            .enablePendingPurchases()
+            .enablePendingPurchases(
+                PendingPurchasesParams.newBuilder()
+                    .enableOneTimeProducts()
+                    .build()
+            )
             .build()
         billingClient.startConnection(this)
     }
@@ -121,10 +125,8 @@ class BillingHelper private constructor(
 
             billingClient.queryProductDetailsAsync(
                 QueryProductDetailsParams.newBuilder().setProductList(productList).build()
-            ) { billingResult,
-                productDetailsList ->
-
-                onProductDetailsResponse(billingResult, productDetailsList)
+            ) { billingResult, queryProductDetailsResult ->
+                onProductDetailsResponse(billingResult, queryProductDetailsResult.productDetailsList)
             }
         }
 
@@ -139,10 +141,8 @@ class BillingHelper private constructor(
 
             billingClient.queryProductDetailsAsync(
                 QueryProductDetailsParams.newBuilder().setProductList(productList).build()
-            ) { billingResult,
-                productDetailsList ->
-
-                onProductDetailsResponse(billingResult, productDetailsList)
+            ) { billingResult, queryProductDetailsResult ->
+                onProductDetailsResponse(billingResult, queryProductDetailsResult.productDetailsList)
             }
         }
     }

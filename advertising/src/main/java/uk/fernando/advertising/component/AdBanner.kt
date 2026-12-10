@@ -1,15 +1,16 @@
 package uk.fernando.advertising.component
 
+import android.annotation.SuppressLint
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -23,6 +24,7 @@ fun AdBanner(@StringRes unitId: Int, modifier: Modifier = Modifier) {
     )
 }
 
+@SuppressLint("LocalContextGetResourceValueCall")
 @Composable
 private fun rememberAdMobWithLifecycle(@StringRes unitId: Int): AdView {
     val context = LocalContext.current
